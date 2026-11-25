@@ -39,8 +39,19 @@ button,select,input,textarea{font:inherit;outline:none}
 .nav-item.active{background:rgba(242,169,0,.1);color:var(--sun);border-left-color:var(--sun);font-weight:700}
 .nav-item .icon{width:18px;text-align:center;font-size:16px}
 .sidebar-footer{padding:20px 24px;border-top:1px solid rgba(255,255,255,.06)}
-.sidebar-footer form button{color:rgba(255,255,255,.4);font-size:12px;letter-spacing:.05em;cursor:pointer;transition:.2s}
-.sidebar-footer form button:hover{color:var(--red)}
+.sidebar-footer form{margin:0}
+.sidebar-footer form button{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 14px;background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.1);border-radius:8px;
+    color:rgba(255,255,255,.55);font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.14em;cursor:pointer;transition:.25s;
+}
+.sidebar-footer form button:hover{
+    background:rgba(229,62,62,.12);border-color:rgba(229,62,62,.45);color:#fc8181;
+}
+.sidebar-footer form button:active{transform:translateY(1px)}
+.sidebar-footer form button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 
 /* MAIN */
 .main-content{flex:1;display:flex;flex-direction:column;overflow-y:auto;min-width:0}

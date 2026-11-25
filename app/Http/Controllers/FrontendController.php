@@ -15,6 +15,7 @@ use App\Models\QuoteRequest;
 use App\Models\Service;
 use App\Models\TechnicalDownload;
 use App\Models\Certificate;
+use App\Models\TrustedClient;
 use App\Http\Requests\JobApplicationRequest;
 use App\Models\JobApplication;
 use Illuminate\Http\Request;
