@@ -87,12 +87,7 @@
     </section>
 </main>
 
-<footer>
-    <div class="container">
-        <div class="footer-top"><a class="brand" href="{{ route('home') }}"><span class="brand-mark"></span>BETA</a></div>
-        <div class="footer-bottom"><span>© 2026 BETA</span><span>{!! __('app.footer.tagline') !!}</span></div>
-    </div>
-</footer>
+<x-frontend-footer />
 
 <x-success-modal />
 </body>

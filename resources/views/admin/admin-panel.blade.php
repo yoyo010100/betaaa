@@ -25,8 +25,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .sidebar { width: var(--sidebar-width); background: var(--ink); color: var(--white); display: flex; flex-direction: column; z-index: 100; flex-shrink: 0; }
 .sidebar-header { padding: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; letter-spacing: .08em; }
-.brand-mark { width: 24px; height: 24px; position: relative; transform: skew(-14deg) rotate(45deg); border: 2px solid var(--sun); }
-.brand-mark:before { content: ""; position: absolute; left: 4px; top: 1px; width: 2px; height: 14px; background: var(--sun); }
+.brand-logo { display: block; width: 76px; height: auto; max-width: 100%; }
 
 .nav-menu { padding: 20px 0; flex-grow: 1; overflow-y: auto; }
 .nav-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; padding: 0 30px; margin-bottom: 10px; display: block; }
@@ -94,7 +93,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <!-- SIDEBAR -->
 <aside class="sidebar">
     <div class="sidebar-header">
-        <div class="brand"><span class="brand-mark"></span>BETA Panel</div>
+        <div class="brand"><img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="76" height="26"><span>Panel</span></div>
     </div>
     <nav class="nav-menu">
         <span class="nav-label">Core Modules</span>

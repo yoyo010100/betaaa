@@ -1279,14 +1279,7 @@ html[dir="rtl"] .lightbox-close-btn{
     </div>
 </div>
 
-<footer class="page-footer">
-    <div class="site-container">
-        <div class="footer-inner">
-            <div class="footer-brand"><span>BETA</span> INDUSTRIAL</div>
-            <div>© {{ date('Y') }} BETA Industrial. {{ __('app.footer.tagline') }}</div>
-        </div>
-    </div>
-</footer>
+<x-frontend-footer />
 
 <x-success-modal />
 

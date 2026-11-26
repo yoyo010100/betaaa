@@ -37,9 +37,8 @@ img{display:block;width:100%;height:auto}
 /* NAV */
 .nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:var(--ink);color:var(--white);border-bottom:1px solid rgba(255,255,255,.1);transition:.3s}
 .nav-inner{width:min(var(--max),calc(100% - 64px));height:var(--header-height);margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--white)}
-.brand-mark{width:30px;height:30px;position:relative;transform:skew(-14deg) rotate(45deg);border:3px solid var(--sun);flex-shrink:0}
-.brand-mark:before{content:"";position:absolute;left:6px;top:2px;width:3px;height:20px;background:var(--sun)}
+.brand{display:flex;align-items:center;color:var(--white)}
+.brand-logo{display:block;width:104px;height:auto;max-width:100%}
 .nav-links{display:flex;gap:32px}
 .nav-links a{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.72;transition:.2s}
 .nav-links a:hover,.nav-links a.active{opacity:1;color:var(--sun)}
@@ -78,7 +77,7 @@ footer{padding:80px 0 30px;background:var(--ink);color:var(--white)}
 <header class="nav">
     <div class="nav-inner">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand-mark"></span>BETA
+            <img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="104" height="35">
         </a>
         <nav class="nav-links">
             <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>{{ __('nav.home') }}</a>
@@ -111,7 +110,7 @@ footer{padding:80px 0 30px;background:var(--ink);color:var(--white)}
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="{{ route('home') }}"><span class="brand-mark"></span>BETA</a>
+                <a class="brand" href="{{ route('home') }}" aria-label="BETA Industrial"><img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="104" height="35"></a>
                 <p>{{ __('footer.tagline') }}</p>
             </div>
             <div class="footer-col">

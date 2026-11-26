@@ -23,8 +23,7 @@ button, select, input { font: inherit; outline: none; }
 .sidebar { width: var(--sidebar-width); background: var(--ink); color: var(--white); display: flex; flex-direction: column; flex-shrink: 0; }
 .sidebar-header { padding: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; letter-spacing: .08em; }
-.brand-mark { width: 24px; height: 24px; position: relative; transform: skew(-14deg) rotate(45deg); border: 2px solid var(--sun); }
-.brand-mark:before { content: ""; position: absolute; left: 4px; top: 1px; width: 2px; height: 14px; background: var(--sun); }
+.brand-logo { display: block; width: 76px; height: auto; max-width: 100%; }
 .nav-menu { padding: 20px 0; flex-grow: 1; overflow-y: auto; }
 .nav-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; padding: 0 30px; margin-bottom: 10px; display: block; }
 .nav-item { display: flex; align-items: center; gap: 12px; padding: 15px 30px; font-size: 13px; font-weight: 600; color: #a0aec0; transition: 0.2s; border-left: 3px solid transparent; }
@@ -69,7 +68,7 @@ tr:hover { background: #f9fafb; }
 <body>
 
 <aside class="sidebar">
-    <div class="sidebar-header"><div class="brand"><span class="brand-mark"></span>BETA Admin</div></div>
+    <div class="sidebar-header"><div class="brand"><img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="76" height="26"><span>Admin</span></div></div>
     <nav class="nav-menu">
         <span class="nav-label">Core Modules</span>
         <a href="admin-dashboard.html" class="nav-item active">📊 Executive Dashboard</a>

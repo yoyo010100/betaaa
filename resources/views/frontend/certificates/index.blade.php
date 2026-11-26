@@ -196,6 +196,7 @@ function toggleCertCard(btn){
 }
 </script>
 
+<x-frontend-footer />
 <x-success-modal />
 </body>
 </html>

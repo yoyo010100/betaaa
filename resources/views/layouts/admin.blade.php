@@ -27,9 +27,8 @@ button,select,input,textarea{font:inherit;outline:none}
 /* SIDEBAR */
 .sidebar{width:var(--sidebar-w);background:var(--ink);color:var(--white);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
 .sidebar-header{padding:28px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.08em}
-.brand-mark{width:22px;height:22px;position:relative;transform:skew(-14deg) rotate(45deg);border:2px solid var(--sun);flex-shrink:0}
-.brand-mark:before{content:"";position:absolute;left:4px;top:1px;width:2px;height:13px;background:var(--sun)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{display:block;width:76px;height:auto;max-width:100%}
 .sidebar-user{padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.5)}
 .sidebar-user strong{display:block;color:rgba(255,255,255,.85);font-size:13px;margin-bottom:2px}
 .nav-menu{padding:16px 0;flex-grow:1}
@@ -168,7 +167,7 @@ html[dir="rtl"] .badge { transform: scaleX(-1); transform-origin: left; }
 
 <aside class="sidebar">
     <div class="sidebar-header">
-        <div class="brand"><span class="brand-mark"></span>BETA Admin</div>
+        <div class="brand"><img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="76" height="26"><span>Admin</span></div>
     </div>
     @auth
     <div class="sidebar-user">

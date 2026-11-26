@@ -115,7 +115,6 @@
         @media (max-width:768px){
             body .container{width:min(1380px,calc(100% - 32px));max-width:none;margin-inline:auto;}
             .section-pad{padding:60px 0;}
-            .footer-top,.footer-bottom{flex-direction:column;gap:16px;text-align:center;}
         }
     </style>
     @stack('styles')
@@ -136,54 +135,7 @@
     @yield('content')
 </main>
 
-<footer class="bg-ink text-white">
-    <div class="container py-20 pb-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10 pb-12 mb-8">
-            <div class="lg:col-span-1">
-                <a class="brand flex items-center gap-3 text-[26px] font-extrabold tracking-[.08em] mb-4" href="{{ route('home') }}">
-                    <span class="brand-mark relative w-[30px] h-[30px] -skew-x-6 rotate-45 border-3 border-sun flex-shrink-0" aria-hidden="true">
-                        <span class="absolute left-[6px] top-[2px] w-[3px] h-[20px] bg-sun"></span>
-                    </span>
-                    BETA
-                </a>
-                <p class="text-white/50 text-sm leading-relaxed max-w-xs">{{ __('app.footer.tagline') }}</p>
-            </div>
-            
-            <div>
-                <h4 class="text-[10px] font-extrabold uppercase tracking-[.18em] text-sun mb-4">{{ __('app.footer.services') }}</h4>
-                <nav class="space-y-2">
-                    <a href="{{ route('services') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.services') }}</a>
-                    <a href="{{ route('products') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.products') }}</a>
-                    <a href="{{ route('contact') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.request_quote') }}</a>
-                </nav>
-            </div>
-            
-            <div>
-                <h4 class="text-[10px] font-extrabold uppercase tracking-[.18em] text-sun mb-4">{{ __('app.footer.company') }}</h4>
-                <nav class="space-y-2">
-                    <a href="{{ route('announcements.index') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.news') }}</a>
-                    <a href="{{ route('careers') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.careers') }}</a>
-                    <a href="{{ route('about') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">About</a>
-                    <a href="{{ route('contact') }}" class="block text-sm text-white/55 hover:text-sun transition-colors">{{ __('app.nav.contact') }}</a>
-                </nav>
-            </div>
-            
-            <div>
-                <h4 class="text-[10px] font-extrabold uppercase tracking-[.18em] text-sun mb-4">{{ __('app.footer.reach_us') }}</h4>
-                <address class="not-italic space-y-2 text-sm text-white/55">
-                    <a href="mailto:sales@beta-industrial.com" class="block hover:text-sun transition-colors">sales@beta-industrial.com</a>
-                    <a href="tel:+201001234567" class="block hover:text-sun transition-colors">+20 100 123 4567</a>
-                    <a href="tel:+966501234567" class="block hover:text-sun transition-colors">+966 50 123 4567</a>
-                </address>
-            </div>
-        </div>
-        
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-white/60 uppercase tracking-[.12em]">
-            <span>© {{ date('Y') }} BETA Industrial</span>
-            <span>{{ __('app.footer.rights') }}</span>
-        </div>
-    </div>
-</footer>
+<x-frontend-footer />
 
 <x-success-modal />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -205,7 +157,7 @@
             document.documentElement.classList.add('no-gsap');
         }
 
-        // Mobile menu is provided by the shared <x-header /> component.
+        // Mobile menu is provided by the shared header component.
     });
 </script>
 @stack('scripts')

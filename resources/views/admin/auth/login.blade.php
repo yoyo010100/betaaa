@@ -39,11 +39,8 @@
     <div class="w-full max-w-md">
         <!-- Brand Header -->
         <div class="text-center mb-10">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-3 font-display font-extrabold text-3xl tracking-wide">
-                <span class="relative w-10 h-10 -skew-x-6 rotate-45 border-2 border-sun">
-                    <span class="absolute left-[6px] top-[2px] w-[2px] h-[14px] bg-sun"></span>
-                </span>
-                BETA
+            <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="BETA Industrial">
+                <img src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="120" height="40" style="display:block;width:120px;height:auto;filter:brightness(0) saturate(100%);opacity:.9">
             </a>
             <p class="mt-3 text-muted text-sm">Executive Administration Portal</p>
         </div>

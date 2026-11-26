@@ -12,17 +12,40 @@
 @section('meta_description', $t('careers.sub', 'Join the BETA Industrial team — explore our open positions and apply online.'))
 
 @section('content')
-<!-- Inner Hero (matches about/services inner-hero pattern) -->
-<section class="relative overflow-hidden" style="background: var(--ocean); color: var(--white); padding: 120px 0 100px;">
-    <div class="container gsap-hero">
-        <div class="label-tag">{{ $t('careers.label', 'Careers') }}</div>
-        <h1 class="font-display text-[clamp(50px,6vw,80px)] leading-[1] mb-5">{!! $t('careers.heading', 'Join <br>Our Team') !!}</h1>
-        <p class="text-white/85 max-w-[620px] text-[15px] leading-relaxed">{{ $t('careers.sub', 'We look for exceptional talent to build the future of steel — across Egypt and Saudi Arabia.') }}</p>
+<!-- Inner Hero -->
+<section class="careers-hero">
+    <div class="careers-hero__grid" aria-hidden="true"></div>
+    <div class="careers-hero__watermark" aria-hidden="true"><img src="{{ asset('images/beta-logo.svg') }}" alt="" width="820" height="275"></div>
+
+    <div class="container careers-hero__inner gsap-hero">
+        <div class="careers-hero__copy">
+            <div class="careers-hero__eyebrow">
+                <span class="careers-hero__line" aria-hidden="true"></span>
+                <span class="label-tag">{{ $t('careers.label', 'Careers') }}</span>
+            </div>
+
+            <h1 class="careers-hero__title">{!! $t('careers.heading', 'Join <br>Our Team') !!}</h1>
+            <p class="careers-hero__sub">{{ $t('careers.sub', 'We look for exceptional talent to build the future of steel — across Egypt and Saudi Arabia.') }}</p>
+
+            <div class="careers-hero__actions">
+                <a href="#positions" class="careers-hero__btn careers-hero__btn--primary">{{ $t('careers.view_details', 'View Details') }} <b aria-hidden="true">↗</b></a>
+                <a href="#apply" class="careers-hero__btn careers-hero__btn--ghost">{{ $t('careers.apply_now', 'Apply Now') }} <b aria-hidden="true">→</b></a>
+            </div>
+        </div>
+
+        <div class="careers-hero__visual" aria-hidden="true">
+            <div class="careers-hero__frame">
+                <span class="careers-hero__frame-label">{{ $t('careers.label', 'Careers') }}</span>
+                <span class="careers-hero__frame-number">16<span>+</span></span>
+                <span class="careers-hero__frame-caption">{{ __('home.stat_years_experience') }}</span>
+            </div>
+            <span class="careers-hero__badge">↗</span>
+        </div>
     </div>
 </section>
 
 <!-- 01 / Open Positions -->
-<section class="section-pad" style="background: var(--paper); border-bottom: 1px solid var(--line);">
+<section id="positions" class="section-pad" style="background: var(--paper); border-bottom: 1px solid var(--line);">
     <div class="container">
         <div class="label-tag label-tag-ocean">{{ $ar ? '01 / الوظائف الشاغرة' : '01 / Open Positions' }}</div>
         <h2 class="font-display text-[36px] text-ink mb-3">{{ $ar ? 'الوظائف الحالية' : 'Current Vacancies' }}</h2>
@@ -258,6 +281,188 @@
 
 @push('styles')
 <style>
+    /* ── Join Our Team hero ─────────────────────────────────────────────── */
+    .careers-hero {
+        position: relative;
+        overflow: hidden;
+        color: var(--white);
+        padding: 130px 0 120px;
+        background:
+            radial-gradient(900px 460px at 88% 12%, rgba(242, 169, 0, .18), transparent 62%),
+            radial-gradient(700px 420px at 8% 100%, rgba(48, 127, 226, .22), transparent 65%),
+            linear-gradient(135deg, var(--ink) 0%, var(--midnight) 52%, var(--ocean) 100%);
+    }
+    .careers-hero__grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 100%);
+        pointer-events: none;
+    }
+    .careers-hero__watermark {
+        position: absolute;
+        right: -3vw;
+        bottom: -5vw;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(180px, 28vw, 420px);
+        font-weight: 800;
+        line-height: .8;
+        letter-spacing: -.09em;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+    .careers-hero__watermark img {
+        width: clamp(360px, 46vw, 820px);
+        height: auto;
+        opacity: .035;
+    }
+    .careers-hero__inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.25fr .75fr;
+        gap: 60px;
+        align-items: center;
+    }
+    .careers-hero__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+    .careers-hero__eyebrow .label-tag { margin-bottom: 0; }
+    .careers-hero__line {
+        width: 46px;
+        height: 2px;
+        background: var(--sun);
+        flex: 0 0 auto;
+    }
+    .careers-hero__title {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(52px, 7vw, 104px);
+        font-weight: 800;
+        line-height: .94;
+        letter-spacing: -.055em;
+        text-wrap: balance;
+        max-width: 760px;
+        margin-bottom: 24px;
+    }
+    html[dir="rtl"] .careers-hero__title {
+        font-family: "Cairo", sans-serif;
+        font-size: clamp(42px, 6vw, 78px);
+        line-height: 1.25;
+        letter-spacing: 0;
+    }
+    .careers-hero__sub {
+        max-width: 600px;
+        color: rgba(255, 255, 255, .72);
+        font-size: clamp(15px, 1.25vw, 18px);
+        line-height: 1.75;
+    }
+    html[dir="rtl"] .careers-hero__sub { line-height: 1.9; }
+    .careers-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+    }
+    .careers-hero__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 26px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        transition: background .3s, color .3s, transform .3s, border-color .3s;
+    }
+    .careers-hero__btn b { font-size: 15px; line-height: 1; }
+    .careers-hero__btn--primary { background: var(--sun); color: var(--ink); }
+    .careers-hero__btn--primary:hover { background: var(--white); transform: translateY(-3px); }
+    .careers-hero__btn--ghost { border: 1px solid rgba(255, 255, 255, .35); color: var(--white); }
+    .careers-hero__btn--ghost:hover { border-color: var(--sun); color: var(--sun); transform: translateY(-3px); }
+    .careers-hero__visual {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+    }
+    .careers-hero__frame {
+        position: relative;
+        width: 100%;
+        max-width: 330px;
+        padding: 36px 30px 32px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        background: linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
+        backdrop-filter: blur(6px);
+    }
+    .careers-hero__frame:before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(242, 169, 0, .32);
+        pointer-events: none;
+    }
+    .careers-hero__frame-label,
+    .careers-hero__frame-caption {
+        display: block;
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .2em;
+        color: var(--sun);
+    }
+    .careers-hero__frame-caption {
+        color: rgba(255, 255, 255, .55);
+        letter-spacing: .16em;
+        line-height: 1.6;
+    }
+    .careers-hero__frame-number {
+        display: block;
+        font-family: "Manrope", sans-serif;
+        font-size: 76px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -.06em;
+        margin: 20px 0 12px;
+    }
+    .careers-hero__frame-number span { color: var(--sun); font-size: 42px; vertical-align: top; }
+    .careers-hero__badge {
+        position: absolute;
+        left: -26px;
+        bottom: 38px;
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        background: var(--sun);
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 800;
+        transform: rotate(-45deg);
+    }
+    html[dir="rtl"] .careers-hero__badge { left: auto; right: -26px; transform: rotate(45deg); }
+    @media (max-width: 1024px) {
+        .careers-hero { padding: 110px 0 90px; }
+        .careers-hero__inner { grid-template-columns: 1fr; gap: 42px; }
+        .careers-hero__visual { justify-content: flex-start; }
+        .careers-hero__frame { max-width: 280px; }
+        .careers-hero__watermark { display: none; }
+    }
+    @media (max-width: 768px) {
+        .careers-hero { padding: 88px 0 76px; }
+        .careers-hero__title { font-size: clamp(42px, 11vw, 64px); }
+        .careers-hero__visual { display: none; }
+        .careers-hero__actions { margin-top: 28px; }
+    }
+    @media (max-width: 480px) {
+        .careers-hero__btn { width: 100%; justify-content: center; }
+    }
+
     /* ── Vacancy cards — white cards on paper, sun hover ─────────────────── */
     .job-card {
         background: var(--white);

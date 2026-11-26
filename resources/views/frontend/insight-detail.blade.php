@@ -62,6 +62,7 @@ a { text-decoration: none; color: inherit; } button { font: inherit; cursor: poi
 <script>
     document.addEventListener("DOMContentLoaded", () => { gsap.fromTo('.gsap-fade-up', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out" }); });
 </script>
+<x-frontend-footer />
 <x-success-modal />
 </body>
 </html>

@@ -114,7 +114,7 @@
             @endif
         @else
             <div class="ann-empty">
-                <span class="ann-empty-mark" aria-hidden="true">BETA</span>
+                <span class="ann-empty-mark" aria-hidden="true"><img src="{{ asset('images/beta-logo.svg') }}" alt="" width="180" height="60"></span>
                 <h2>{{ $ar ? 'لا توجد إعلانات منشورة بعد' : 'No published updates yet' }}</h2>
                 <p>
                     {{ $ar
@@ -349,13 +349,13 @@
     }
     .ann-empty-mark {
         display: block;
-        color: var(--line);
-        font-family: "Manrope", sans-serif;
-        font-size: 60px;
-        font-weight: 800;
-        letter-spacing: .12em;
-        line-height: 1;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
+    }
+    .ann-empty-mark img {
+        width: 180px;
+        height: auto;
+        filter: brightness(0) saturate(100%);
+        opacity: .14;
     }
     .ann-empty h2 {
         font-family: "Manrope", sans-serif;

@@ -30,10 +30,10 @@
 <style>
     .nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:var(--ink,#071321);color:var(--white,#fff);border-bottom:1px solid rgba(255,255,255,.1);}
     .nav-inner{width:min(var(--max,1380px),calc(100% - 48px));height:var(--header-height,92px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;}
-    .brand{display:flex;align-items:center;gap:12px;font-family:"Manrope",sans-serif;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--white,#fff);text-decoration:none;flex:0 0 auto;}
-    .brand:hover{color:var(--white,#fff);}
-    .brand-mark{width:30px;height:30px;position:relative;transform:skew(-14deg) rotate(45deg);border:3px solid var(--sun,#F2A900);flex:0 0 auto;}
-    .brand-mark:before{content:"";position:absolute;left:6px;top:2px;width:3px;height:20px;background:var(--sun,#F2A900);}
+    .brand{display:flex;align-items:center;color:var(--white,#fff);text-decoration:none;flex:0 0 auto;}
+    .brand:hover{opacity:.85;}
+    .brand-logo{display:block;width:104px;height:auto;max-width:100%;}
+    @media (max-width:480px){.brand-logo{width:88px;}}
     .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center;}
     .nav-links a{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:color .2s;text-decoration:none;white-space:nowrap;}
     .nav-links a:hover,.nav-links a.active{color:var(--sun,#F2A900);}
@@ -57,7 +57,7 @@
 
 <header class="nav">
     <div class="nav-inner">
-        <a class="brand" href="{{ route('home') }}" aria-label="BETA Industrial"><span class="brand-mark" aria-hidden="true"></span>BETA</a>
+        <a class="brand" href="{{ route('home') }}" aria-label="BETA Industrial"><img class="brand-logo" src="{{ asset('images/beta-logo.svg') }}" alt="BETA" width="104" height="35"></a>
 
         <nav class="nav-links" aria-label="{{ __('app.nav.main') }}">
             @foreach($navItems as $item)
