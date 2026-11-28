@@ -71,7 +71,7 @@ img{display:block;width:100%;height:auto}
 .overline i{width:48px;height:1px;background:var(--sun)}
 .hero h1{max-width:790px;font-family:Manrope,sans-serif;font-size:clamp(65px,8.3vw,124px);font-weight:800;line-height:.82;letter-spacing:-.075em}
 .hero h1 em{color:var(--sun);font-style:normal;position:relative}
-.hero h1 em:after{content:"";position:absolute;left:2px;right:0;bottom:-7px;margin:28px 0;height:5px;background:var(--sun);transform-origin:left}
+.hero h1 em:after{content:"";position:absolute;inset-inline:2px 0;bottom:-7px;margin:28px 0;height:5px;background:var(--sun)}
 .hero-description{width:380px;margin-top:35px;color:#c2cbd4;font-size:clamp(16px,1.2vw,19px);line-height:1.75}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:29px}
 .btn{display:inline-flex;align-items:center;gap:25px;padding:15px 18px;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
@@ -80,7 +80,7 @@ img{display:block;width:100%;height:auto}
 .btn.primary:hover:before{transform:translateX(100%)}
 .btn:hover{background:#fff;border-color:#fff;color:var(--ink);transform:translateY(-3px)}
 
-/* Stat badge â€” glassmorphic */
+/* Stat badge — glassmorphic */
 .hero-code{position:absolute;right:0;bottom:46px;z-index:4;width:285px;padding:20px;background:rgba(7,19,33,.84);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .hero-code-top{display:flex;justify-content:space-between;font-size:8px;color:#93a2b1;letter-spacing:.16em;text-transform:uppercase}
 .hero-code-line{height:1px;background:rgba(255,255,255,.15);margin:15px 0}
@@ -101,7 +101,6 @@ html[dir="rtl"] .hero-scroll{left:auto;right:32px}
 html[dir="rtl"] .hero-content{text-align:right}
 html[dir="rtl"] .overline{justify-content:flex-end}
 html[dir="rtl"] .hero-actions{justify-content:flex-end}
-html[dir="rtl"] .hero h1 em:after{left:auto;right:2px;transform-origin:right}
 
 /* ---------------- VIDEO SHOWCASE ---------------- */
 .video-showcase{padding:120px 0;background:var(--midnight);color:#fff;overflow:hidden}
@@ -122,7 +121,7 @@ html[dir="rtl"] .hero h1 em:after{left:auto;right:2px;transform-origin:right}
 .video-player.video-active video{opacity:1}
 .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s ease,transform .6s ease;background:linear-gradient(135deg,var(--midnight) 0%,var(--ink) 100%);z-index:2}
 .video-player.video-active .video-poster{opacity:0;transform:scale(1.03)}
-.video-play{position:absolute;z-index:6;width:86px;height:86px;background:var(--sun);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulseRing 2.6s infinite;cursor:pointer;box-shadow:0 0 0 0 rgba(242,169,0,.45),0 20px 40px rgba(0,0,0,.35)}
+.video-play{position:absolute;inset:0;margin:auto;z-index:6;width:86px;height:86px;background:var(--sun);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulseRing 2.6s infinite;cursor:pointer;box-shadow:0 0 0 0 rgba(242,169,0,.45),0 20px 40px rgba(0,0,0,.35)}
 .video-play:before{content:"";display:block;width:0;height:0;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:3px}
 .video-play:hover{transform:scale(1.08);background:#fff}
 .video-player.video-active .video-play{opacity:0;pointer-events:none}
@@ -201,7 +200,7 @@ html[dir="rtl"] .featured-badge{left:auto;right:12px}
 .featured-card h3{font-family:Manrope,sans-serif;font-size:15px;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .featured-card p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* News cards â€” editorial row */
+/* News cards — editorial row */
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
 .news-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:var(--ease) .35s;position:relative}
 .news-card:hover{transform:translateY(-6px);border-color:var(--sun);box-shadow:0 16px 40px rgba(7,19,33,.10)}
@@ -259,7 +258,7 @@ html[dir="rtl"] .news-card-date{left:auto;right:12px}
 .cta .btn{background:var(--ink);border-color:var(--ink);white-space:nowrap}
 .cta .btn:hover{background:white;border-color:white}
 
-/* ---------------- REVEAL (visible by default â€” IntersectionObserver only polishes) ---------------- */
+/* ---------------- REVEAL (visible by default — IntersectionObserver only polishes) ---------------- */
 .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -294,6 +293,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
     .hero-content{padding-top:100px}
     .hero h1{font-size:clamp(45px,12vw,70px)}
     .hero-actions{flex-direction:column;align-items:flex-start}
+    .section-heading{flex-direction:column;align-items:flex-start;gap:20px}
     .hero-code{position:static;width:100%;max-width:420px;margin:40px auto 0;text-align:left}
     html[dir="rtl"] .hero-code{text-align:right}
     .blue-wash{width:360px;height:360px;right:-80px;bottom:-160px}
@@ -336,8 +336,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
     .cta{padding:70px 0}
     .cta h2{font-size:clamp(32px,8vw,56px)}
     .video-showcase{padding:60px 0}
-    .video-player{position:relative;height:300px}
-    .video-poster{height:300px}
+    .video-frame-wrap{aspect-ratio:auto;height:300px}
     .video-play{width:64px;height:64px}
     .video-corner{width:18px;height:18px;border-width:1.5px}
 }
@@ -375,8 +374,8 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
         </p>
 
         <div class="hero-actions">
-            <a href="#solutions" class="btn primary">{{ __('home.explore_solutions') }} <b>â†—</b></a>
-            <a href="{{ route('contact') }}" class="btn">{{ __('home.start_project') }} <b>â†’</b></a>
+            <a href="#solutions" class="btn primary">{{ __('home.explore_solutions') }} <b>↗</b></a>
+            <a href="{{ route('contact') }}" class="btn">{{ __('home.start_project') }} <b>→</b></a>
         </div>
     </div>
 
@@ -528,7 +527,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                 <div class="label">{{ __('home.news_label') }}</div>
                 <h2 style="font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-.04em">{!! __('home.news_heading') !!}</h2>
             </div>
-            <a href="{{ route('announcements.index') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>â†’</b></a>
+            <a href="{{ route('announcements.index') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>→</b></a>
         </div>
 
         <div class="news-grid">
@@ -548,7 +547,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                         @else
                             <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="{{ $item->getTranslated('title') }}">
                         @endif
-                        <span class="news-card-date">{{ $item->published_at?->format('M d, Y') ?? 'â€”' }}</span>
+                        <span class="news-card-date">{{ $item->published_at?->format('M d, Y') ?? '—' }}</span>
                     </div>
                     <div class="featured-content">
                         <span class="featured-tag">{{ $homeType }}</span>
@@ -573,7 +572,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                 <div class="label">{{ __('home.work_label') }}</div>
                 <h2 style="font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-.04em">{{ __('home.featured_projects') }}</h2>
             </div>
-            <a href="{{ route('projects') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>â†’</b></a>
+            <a href="{{ route('projects') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>→</b></a>
         </div>
 
         <div class="featured-grid">
@@ -606,7 +605,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                 <div class="label">{{ __('home.products_label') }}</div>
                 <h2 style="font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-.04em">{{ __('home.featured_products') }}</h2>
             </div>
-            <a href="{{ route('products') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>â†’</b></a>
+            <a href="{{ route('products') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>→</b></a>
         </div>
 
         <div class="featured-grid">
@@ -644,7 +643,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                 <div class="label">{{ __('home.services_label') }}</div>
                 <h2 style="font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-.04em">{{ __('home.featured_services') }}</h2>
             </div>
-            <a href="{{ route('services') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>â†’</b></a>
+            <a href="{{ route('services') }}" class="btn btn-outline" style="padding:10px 20px;font-size:10px">{{ __('home.view_all') }} <b>→</b></a>
         </div>
 
         <div class="featured-grid">
@@ -704,7 +703,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                     <span class="solution-no">{{ $index + 1 }}</span>
                     <h3>{{ $service?->getTranslated('title') }}</h3>
                     <p>{{ $service?->getTranslated('description') }}</p>
-                    <span class="solution-arrow">â†—</span>
+                    <span class="solution-arrow">↗</span>
                 </a>
             @empty
             @endforelse
@@ -777,7 +776,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
                 <p>
                     {{ __('home.featured_body') }}
                 </p>
-                <a href="{{ route('projects') }}">{{ __('home.view_project') }} â†’</a>
+                <a href="{{ route('projects') }}">{{ __('home.view_project') }}</a>
             </div>
         </div>
     </div>
@@ -792,8 +791,8 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
             <h2>{!! __('home.cta_heading_home') !!}</h2>
         </div>
         <div style="display:flex;gap:15px;flex-wrap:wrap;">
-            <a href="{{ route('contact') }}" class="btn" style="background:var(--ink);color:var(--sun);border-color:var(--ink);">{{ __('app.nav.request_quote') }} <b>â†—</b></a>
-            <a href="mailto:info@beta-industries.com" class="btn" style="background:transparent;color:var(--ink);border-color:var(--ink);">{{ __('home.talk_engineering') }} <b>âœ‰</b></a>
+            <a href="{{ route('contact') }}" class="btn" style="background:var(--ink);color:var(--sun);border-color:var(--ink);">{{ __('app.nav.request_quote') }} <b>↗</b></a>
+            <a href="mailto:info@beta-industries.com" class="btn" style="background:transparent;color:var(--ink);border-color:var(--ink);">{{ __('home.talk_engineering') }} <b>✉</b></a>
         </div>
     </div>
 </section>
@@ -803,7 +802,7 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
 <x-frontend-footer />
 
 <script>
-/* Native reveal animation â€” no GSAP, no library. Elements visible by default. */
+/* Native reveal animation — no GSAP, no library. Elements visible by default. */
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if(entry.isIntersecting){
