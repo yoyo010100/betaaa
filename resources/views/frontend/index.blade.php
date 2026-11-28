@@ -117,16 +117,26 @@ html[dir="rtl"] .hero h1 em:after{left:auto;right:2px;transform-origin:right}
 .video-corner.bl{bottom:0;left:0;border-right:none;border-top:none}
 .video-corner.br{bottom:0;right:0;border-left:none;border-top:none}
 .video-blueprint{position:absolute;inset:0;opacity:.05;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:48px 48px}
-.video-player{position:absolute;inset:0;width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .4s ease}
-.video-player video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.video-player{position:absolute;inset:0;width:100%;height:100%;background:#000;overflow:hidden;cursor:pointer}
+.video-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;z-index:1}
 .video-player.video-active video{opacity:1}
-.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .6s ease;background:linear-gradient(135deg,var(--midnight) 0%,var(--ink) 100%)}
+.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s ease,transform .6s ease;background:linear-gradient(135deg,var(--midnight) 0%,var(--ink) 100%);z-index:2}
 .video-player.video-active .video-poster{opacity:0;transform:scale(1.03)}
 .video-play{position:absolute;z-index:6;width:86px;height:86px;background:var(--sun);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulseRing 2.6s infinite;cursor:pointer;box-shadow:0 0 0 0 rgba(242,169,0,.45),0 20px 40px rgba(0,0,0,.35)}
 .video-play:before{content:"";display:block;width:0;height:0;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:3px}
 .video-play:hover{transform:scale(1.08);background:#fff}
 .video-player.video-active .video-play{opacity:0;pointer-events:none}
-.video-duration{position:absolute;bottom:18px;right:20px;z-index:6;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(7,19,33,.65);padding:7px 12px;border-radius:8px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
+.video-duration{position:absolute;top:18px;right:20px;z-index:6;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(7,19,33,.65);padding:7px 12px;border-radius:8px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);transition:opacity .3s ease}
+.video-player.video-active .video-duration{opacity:0;pointer-events:none}
+.video-controls{position:absolute;inset-inline:0;bottom:0;z-index:7;display:flex;align-items:center;gap:14px;padding:36px 20px 18px;background:linear-gradient(to top,rgba(7,19,33,.94),rgba(7,19,33,0));opacity:0;pointer-events:none;transition:opacity .3s ease}
+.video-player.video-active .video-controls{opacity:1;pointer-events:auto}
+.video-ctrl{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(7,19,33,.6);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.video-ctrl:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.video-icon{display:block;width:18px;height:18px;fill:currentColor}
+.video-icon[hidden]{display:none}
+.video-volume{display:flex;align-items:center;gap:10px}
+.video-volume-range{width:96px;accent-color:var(--sun);cursor:pointer}
+.video-time{margin-inline-start:auto;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;direction:ltr}
 .video-info-bar{position:relative;z-index:2;background:rgba(7,19,33,.84);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px 34px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;gap:34px;align-items:center;flex-wrap:wrap}
 .video-stat{display:flex;flex-direction:column;gap:7px}
 .video-stat .num{font-family:Manrope,sans-serif;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.04em}
@@ -136,7 +146,9 @@ html[dir="rtl"] .hero h1 em:after{left:auto;right:2px;transform-origin:right}
 @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(242,169,0,.5)}70%{box-shadow:0 0 0 24px rgba(242,169,0,0)}100%{box-shadow:0 0 0 0 rgba(242,169,0,0)}}
 
 html[dir="rtl"] .video-info-bar{direction:rtl}
-html[dir="rtl"] .video-play:before{margin-left:auto;margin-right:3px}
+html[dir="rtl"] .video-controls{direction:rtl}
+html[dir="rtl"] .video-volume-range{direction:rtl}
+html[dir="rtl"] .video-duration{right:auto;left:20px}
 
 /* ---------------- INTRO ---------------- */
 .intro{position:relative;padding:145px 0 120px;background:var(--paper);overflow:hidden}
@@ -397,11 +409,43 @@ html[dir="rtl"] .intro-grid{grid-template-columns:1.2fr .8fr}
             <div class="video-corner br"></div>
             <div class="video-blueprint"></div>
             <div class="video-player">
-                <video poster="{{ asset('images/video-fabrication-cnc.jpg') }}" preload="metadata" playsinline controls>
+                <video id="factory-video" poster="{{ asset('images/video-fabrication-cnc.jpg') }}" preload="metadata" playsinline>
                     <source src="{{ asset('videos/fabrication-cnc.mp4') }}" type="video/mp4">
                 </video>
                 <img class="video-poster" src="{{ asset('images/video-fabrication-cnc.jpg') }}" alt="" width="1280" height="720">
                 <button class="video-play" type="button" aria-label="{{ __('home.video_play') }}"></button>
+
+                <div class="video-controls" role="group" aria-label="{{ __('home.video_controls') }}">
+                    <button class="video-ctrl video-toggle" type="button"
+                            data-play="{{ __('home.video_play_control') }}"
+                            data-pause="{{ __('home.video_pause') }}"
+                            aria-label="{{ __('home.video_play_control') }}"
+                            title="{{ __('home.video_play_control') }}">
+                        <svg class="video-icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="video-icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                    </button>
+
+                    <div class="video-volume">
+                        <button class="video-ctrl video-mute" type="button"
+                                data-mute="{{ __('home.video_mute') }}"
+                                data-unmute="{{ __('home.video_unmute') }}"
+                                aria-label="{{ __('home.video_mute') }}"
+                                title="{{ __('home.video_mute') }}">
+                            <svg class="video-icon icon-volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+                            <svg class="video-icon icon-muted" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3 2.7-2.7-1.41-1.41-2.7 2.7-2.7-2.7-1.41 1.41 2.7 2.7-2.7 2.7 1.41 1.41 2.7-2.7 2.7 2.7 1.41-1.41-2.7-2.7z"/></svg>
+                        </button>
+                        <input class="video-volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="{{ __('home.video_volume') }}">
+                    </div>
+
+                    <div class="video-time" dir="ltr"><span class="video-current">0:00</span> / <span class="video-total">1:00</span></div>
+
+                    <button class="video-ctrl video-fullscreen" type="button"
+                            aria-label="{{ __('home.video_fullscreen') }}"
+                            title="{{ __('home.video_fullscreen') }}">
+                        <svg class="video-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+                    </button>
+                </div>
+
                 <div class="video-duration">01:00 &middot; FABRICATION / CNC</div>
             </div>
         </div>
@@ -772,16 +816,116 @@ document.querySelectorAll(".reveal").forEach(el => {
     revealObserver.observe(el);
 });
 
-/* Video player toggle â€” swap poster for HTML5 video on play */
-const videoPlayer = document.querySelector('.video-player');
-const videoEl = document.querySelector('.video-player video');
-const playBtn = document.querySelector('.video-play');
-if(videoPlayer && playBtn && videoEl){
-    playBtn.addEventListener('click', function(){
+/* Video player - play/pause, volume and fullscreen with translated labels */
+/* Overlay controls sit above the poster but can never block the video. */
+(function () {
+    const videoPlayer = document.querySelector('.video-player');
+    const videoEl = document.querySelector('.video-player video');
+    const playOverlay = document.querySelector('.video-play');
+    const toggleBtn = document.querySelector('.video-toggle');
+    const muteBtn = document.querySelector('.video-mute');
+    const volumeRange = document.querySelector('.video-volume-range');
+    const fullscreenBtn = document.querySelector('.video-fullscreen');
+    const currentEl = document.querySelector('.video-current');
+    const totalEl = document.querySelector('.video-total');
+    if (!videoPlayer || !videoEl || !toggleBtn) return;
+
+    const playIcon = toggleBtn.querySelector('.icon-play');
+    const pauseIcon = toggleBtn.querySelector('.icon-pause');
+    const volumeIcon = muteBtn && muteBtn.querySelector('.icon-volume');
+    const mutedIcon = muteBtn && muteBtn.querySelector('.icon-muted');
+
+    const setIconVisible = function (icon, visible) {
+        /* SVG elements do not reflect the HTML hidden property, so use the attribute. */
+        if (visible) icon.removeAttribute('hidden');
+        else icon.setAttribute('hidden', '');
+    };
+
+    const formatTime = function (seconds) {
+        if (!isFinite(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    };
+
+    const syncPlayState = function () {
+        const playing = !videoEl.paused && !videoEl.ended;
+        setIconVisible(playIcon, !playing);
+        setIconVisible(pauseIcon, playing);
+        const label = playing ? toggleBtn.dataset.pause : toggleBtn.dataset.play;
+        toggleBtn.setAttribute('aria-label', label);
+        toggleBtn.title = label;
+    };
+
+    const startVideo = function () {
         videoPlayer.classList.add('video-active');
-        videoEl.play().catch(function(){});
+        if (videoEl.ended) videoEl.currentTime = 0;
+        videoEl.play().catch(function () {});
+    };
+
+    if (playOverlay) playOverlay.addEventListener('click', startVideo);
+    videoEl.addEventListener('click', function () { toggleBtn.click(); });
+
+    toggleBtn.addEventListener('click', function () {
+        if (!videoPlayer.classList.contains('video-active')) {
+            startVideo();
+        } else if (videoEl.paused || videoEl.ended) {
+            if (videoEl.ended) videoEl.currentTime = 0;
+            videoEl.play().catch(function () {});
+        } else {
+            videoEl.pause();
+        }
     });
-}
+
+    videoEl.addEventListener('play', syncPlayState);
+    videoEl.addEventListener('pause', syncPlayState);
+    videoEl.addEventListener('ended', syncPlayState);
+
+    if (muteBtn && volumeIcon && mutedIcon) {
+        const syncMuteState = function () {
+            const muted = videoEl.muted || videoEl.volume === 0;
+            setIconVisible(volumeIcon, !muted);
+            setIconVisible(mutedIcon, muted);
+            const label = muted ? muteBtn.dataset.unmute : muteBtn.dataset.mute;
+            muteBtn.setAttribute('aria-label', label);
+            muteBtn.title = label;
+        };
+        muteBtn.addEventListener('click', function () {
+            videoEl.muted = !videoEl.muted;
+            if (!videoEl.muted && videoEl.volume === 0) videoEl.volume = 0.5;
+            if (volumeRange) volumeRange.value = videoEl.volume;
+            syncMuteState();
+        });
+        videoEl.addEventListener('volumechange', syncMuteState);
+        syncMuteState();
+    }
+
+    if (volumeRange) {
+        volumeRange.addEventListener('input', function () {
+            videoEl.volume = parseFloat(volumeRange.value);
+            videoEl.muted = videoEl.volume === 0;
+        });
+    }
+
+    if (currentEl) {
+        videoEl.addEventListener('timeupdate', function () {
+            currentEl.textContent = formatTime(videoEl.currentTime);
+        });
+        videoEl.addEventListener('loadedmetadata', function () {
+            if (totalEl) totalEl.textContent = formatTime(videoEl.duration);
+        });
+    }
+
+    if (fullscreenBtn) {
+        fullscreenBtn.addEventListener('click', function () {
+            const frame = videoPlayer.parentElement || videoPlayer;
+            if (frame.requestFullscreen) frame.requestFullscreen();
+            else if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+        });
+    }
+
+    syncPlayState();
+})();
 
 /* Hero photo parallax */
 const heroPhoto = document.querySelector(".hero-photo");
